@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Module 4, Unit 6 team design proposal: a four-agent academic research system with bounded, typed feedback, two UML diagrams, my contribution and the marker's feedback.">
+<title>Multi-Agent System for Academic Research | Mark Martin E-portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../../../assets/css/page.css">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<script src="../../../assets/js/page.js"></script>
+</head>
+<body class="page page--bands" data-paged>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../../../">Mark Martin / E-portfolio</a>
+  <nav class="site-actions" aria-label="Site">
+    <a class="pill" href="../../../#portfolio">Home</a>
+    <a class="pill" href="../">Module hub</a>
+    <details class="pill-menu">
+      <summary class="pill">Modules</summary>
+      <ul>
+        <li><a href="../../../modules/launch-into-computing/">Launch into Computing</a></li>
+        <li><a href="../../../modules/understanding-artificial-intelligence/">Understanding Artificial Intelligence</a></li>
+        <li><a href="../../../modules/numerical-analysis/">Numerical Analysis</a></li>
+        <li><a href="../../../modules/intelligent-agents/">Intelligent Agents</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="opening" aria-labelledby="page-title">
+    <div class="crumbs">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../">Home</a> / <a href="../">Intelligent Agents</a> / <span aria-current="page">Design proposal</span></nav>
+      <p class="page-label">Unit 6 / Team design proposal</p>
+    </div>
+    <h1 class="display" id="page-title">Multi-Agent System for Academic Research</h1>
+    <div class="opening-rule" aria-hidden="true"></div>
+    <p class="lede">A four-agent design in which a Planner coordinates retrieval, relevance assessment and storage. The central design choice is explicit, bounded feedback: typed messages from the other agents can revise the search, and three passes cap the run.</p>
+  </section>
+
+  <div class="sheet">
+    <nav class="rail" aria-label="Sections on this page">
+      <p class="rail-label">On this page</p>
+      <ol>
+        <li><a href="#about-this-proposal">About this proposal</a></li>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#requirements">Requirements, Assumptions and Design Decisions</a></li>
+        <li><a href="#architecture">Architecture and Agent Communication</a></li>
+        <li><a href="#planner-agent">Planner Agent</a></li>
+        <li><a href="#retriever-agent">Retriever Agent</a></li>
+        <li><a href="#processor-agent">Processor Agent</a></li>
+        <li><a href="#storage-agent">Storage Agent</a></li>
+        <li><a href="#anticipated-challenges">Anticipated Challenges</a></li>
+        <li><a href="#tools">Tools, Development and Testing Environment</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+        <li><a href="#ai-use-disclosure">AI-use disclosure</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#my-contribution">My contribution</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+      </ol>
+    </nav>
+    <div class="chapters">
+      <section class="chapter" id="about-this-proposal" aria-labelledby="h-about-this-proposal">
+        <div class="chapter-head"><h2 id="h-about-this-proposal">About this proposal</h2></div>
+        <div class="chapter-body">
+        <p><strong>The task:</strong> a design proposal for an LLM-powered planning agent for academic research and information gathering, written as a team and limited to 1,000 words.</p>
+        <p><strong>About this page:</strong> the whole proposal as submitted by Group C, Typed Signal Consulting, with both diagrams. It was written by my teammate and me, and my teammate agreed to it being published. My teammate is not named.</p>
+        <p><strong>Result:</strong> Distinction.</p>
+        </div>
+      </section>
+      <section class="chapter" id="abstract" aria-labelledby="h-abstract">
+        <div class="chapter-head"><h2 id="h-abstract">Abstract</h2></div>
+        <div class="chapter-body">
+        <p>This proposal presents a four-agent academic research system in which a Planner coordinates retrieval, relevance assessment and storage. OpenAlex and arXiv provide publications, while typed feedback allows searches to be revised when results are insufficient or weak. Bounded replanning, explicit interfaces and auditable outputs make the design practical and testable.</p>
+        </div>
+      </section>
+      <section class="chapter" id="introduction" aria-labelledby="h-introduction">
+        <div class="chapter-head"><h2 id="h-introduction">Introduction</h2></div>
+        <div class="chapter-body">
+        <p>A research group must find relevant papers before it can analyse evidence, a slow task when searches return many results. Gao et al. (2026) show that AI research agents can automate parts of this work with varying autonomy.</p>
+        <p>As consultants, we propose an LLM-based planning agent to support this process. The Retriever finds papers, the Processor judges their relevance and explains each decision, and Storage records the ranked results. The Planner coordinates these agents and decides when the search should stop or change direction.</p>
+        </div>
+      </section>
+      <section class="chapter" id="requirements" aria-labelledby="h-requirements">
+        <div class="chapter-head"><h2 id="h-requirements">Requirements, Assumptions and Design Decisions</h2></div>
+        <div class="chapter-body">
+        <ul>
+          <li>Input: accepts a research goal in plain English.</li>
+          <li>Retrieval: finds papers with abstracts through an open API.</li>
+          <li>Processing: scores each paper and provides a written reason.</li>
+          <li>Storage: saves a ranked list offline in a usable format.</li>
+          <li>Platform: runs on free or local tools.</li>
+          <li>Assumptions: abstracts are in English, and the APIs remain available within their rate limits.</li>
+          <li>Four agents: each feedback path uses a typed, testable message (Finin et al., 1994).</li>
+          <li>Bounded replanning: three passes prevent an open-ended search (Yao et al., 2023).</li>
+          <li>LLM judging: a fixed rubric and repeated tests expose unstable scores (Zheng et al., 2023).</li>
+          <li>Shared interfaces: both partners can use different LLMs and paper sources.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="architecture" aria-labelledby="h-architecture">
+        <div class="chapter-head"><h2 id="h-architecture">Architecture and Agent Communication</h2></div>
+        <div class="chapter-body">
+        <p>A single tool-using agent would require fewer LLM calls, but it would hide replanning inside one prompt. Figure 1 shows where explicit feedback matters.</p>
+        <figure class="figure block">
+          <img src="../../../assets/img/module-4/proposal-sequence-diagram.webp" width="1381" height="1011" alt="UML sequence diagram with five lifelines: User, Planner, Retriever, Processor and Storage. A loop of at most three passes contains the search, two feedback branches back to the Planner, and the save step." loading="lazy" decoding="async">
+          <figcaption><span class="figure-label">Figure 1.</span> Agent sequence diagram</figcaption>
+          <details class="figure-text">
+            <summary>Text description of Figure 1.</summary>
+            <p>The User sends request(query) to the Planner. Inside a loop marked “goal not met, max 3”, the Planner sends request(search) to the Retriever. If there are too few results, the Retriever sends inform(insufficient_results) to the Planner, which calls revise_questions(). Otherwise the Retriever sends tell(raw_results) to the Processor. If relevance is low, the Processor sends inform(low_relevance) to the Planner, which calls revise_questions(). Otherwise the Processor sends tell(processed_data) to Storage, and Storage sends inform(saved_report) to the Planner. After the loop, the Planner sends inform(final_response) to the User.</p>
+          </details>
+        </figure>
+        <p>The Retriever sends inform(insufficient_results) when it finds too few papers, while the Processor sends inform(low_relevance) when the papers do not adequately answer the research goal. Both messages return control to the Planner, and the loop stops after three passes.</p>
+        <figure class="figure block">
+          <img src="../../../assets/img/module-4/proposal-class-diagram.webp" width="1657" height="715" alt="UML class diagram: an Agent base class that sends Messages, four agent subclasses, two interfaces with interchangeable implementations, and a Paper class." loading="lazy" decoding="async">
+          <figcaption><span class="figure-label">Figure 2.</span> Agent class diagram</figcaption>
+          <details class="figure-text">
+            <summary>Text description of Figure 2.</summary>
+            <p>An Agent class has a name and a goal and the operations act() and send(msg), and it sends Message objects with a sender, receiver, type and content. Planner, Processor, Retriever and Storage inherit from Agent. The Planner and the Processor use an LLMClient interface with generate(prompt), implemented by Qwen and OtherLLM. The Retriever uses a PaperSource interface with search(query), implemented by OpenAlex and arXiv. The Retriever fetches, the Processor processes and Storage stores Paper objects, each with a title, authors, abstract, year and URL.</p>
+          </details>
+        </figure>
+        <p>Figure 2 shows how the Message class keeps the performative in type and the LLM-written JSON in content. Required fields and the message schema act as a shared ontology. The design therefore fixes the intent and vocabulary, leaving only content to the LLM where judgement is needed and tokens are justified. The LLMClient and PaperSource interfaces allow each partner to build the system separately. Finin et al. (1994), drawing on Searle’s (1969) account of communicative acts, use defined message types to make an agent’s intention clear.</p>
+        </div>
+      </section>
+      <section class="chapter" id="planner-agent" aria-labelledby="h-planner-agent">
+        <div class="chapter-head"><h2 id="h-planner-agent">Planner Agent</h2></div>
+        <div class="chapter-body">
+        <p>The Planner gives the system its autonomy by breaking the user’s goal into a search request and deciding whether to replan or stop. Because it responds to insufficient results or low relevance, a fixed one-shot plan is unsuitable. Yao et al. (2023) use reasoning and feedback in ReAct, while Shinn et al. (2023) allow reflection across repeated attempts. Our Planner uses feedback but sets a firm limit. At approximately five LLM calls per pass, three passes cap a run near 15 calls and prevent indefinite looping.</p>
+        </div>
+      </section>
+      <section class="chapter" id="retriever-agent" aria-labelledby="h-retriever-agent">
+        <div class="chapter-head"><h2 id="h-retriever-agent">Retriever Agent</h2></div>
+        <div class="chapter-body">
+        <p>The Retriever receives Planner queries and searches OpenAlex and arXiv through their APIs. Van Dinter et al. (2021) use database APIs to automate retrieval and metadata collection. We take this approach because structured API results are easier to check than scraped webpage content. Each result must include a title, abstract, authors, publication date, and DOI or other source identifier. Abstracts support relevance assessment, while identifiers help detect duplicates. If the number of unique papers with usable abstracts falls below the adjustable minimum, the Retriever sends inform(insufficient_results) to the Planner. The minimum accounts for missing metadata and API limits. Papers that meet the requirements move to the Processor.</p>
+        </div>
+      </section>
+      <section class="chapter" id="processor-agent" aria-labelledby="h-processor-agent">
+        <div class="chapter-head"><h2 id="h-processor-agent">Processor Agent</h2></div>
+        <div class="chapter-body">
+        <p>The Processor turns the returned papers into scored, explained and ranked evidence. Keyword or embedding similarity may be more consistent but miss whether an abstract answers the research goal. Zheng et al. (2023) show that LLM judges can introduce position, verbosity and consistency biases. We reduce these risks by using a fixed one-to-five rubric, requiring a written reason for every keep or reject decision, and testing whether repeated scores remain stable. If scores change too much across runs, keyword matching becomes the safer choice. Payne and Tamma (2014) show that agents can hold different and incomplete knowledge, so the fixed rubric gives the Planner and Processor a shared meaning for “relevant”. The Planner knows the request; the Processor tests whether results meet it. The inform(low_relevance) message carries that evidence back to the Planner, so the results, not the original plan, determine the next search.</p>
+        </div>
+      </section>
+      <section class="chapter" id="storage-agent" aria-labelledby="h-storage-agent">
+        <div class="chapter-head"><h2 id="h-storage-agent">Storage Agent</h2></div>
+        <div class="chapter-body">
+        <p>The Storage Agent records the metadata, relevance score, decision, and written reason for each ranked paper. It saves a readable report and a structured file for later checking or reuse. Wilkinson et al. (2016) treat persistent identifiers as part of making research outputs findable. We therefore retain a DOI or other source identifier whenever one is available. Local storage leaves the user responsible for access and backup. Storage notifies the Planner after both files have been saved successfully.</p>
+        </div>
+      </section>
+      <section class="chapter" id="anticipated-challenges" aria-labelledby="h-anticipated-challenges">
+        <div class="chapter-head"><h2 id="h-anticipated-challenges">Anticipated Challenges</h2></div>
+        <div class="chapter-body">
+        <ul>
+          <li>Task decomposition: feedback must lead to useful search revisions (Yao et al., 2023).</li>
+          <li>Missing abstracts: the Retriever checks for enough usable papers.</li>
+          <li>LLM bias: position and verbosity bias may distort relevance scores (Zheng et al., 2023).</li>
+          <li>Agent cooperation: typed messages clarify requests and reports (Finin et al., 1994).</li>
+          <li>Runaway replanning: three passes cap a run at about 15 LLM calls.</li>
+          <li>Team constraints: the two partners divided the agents and met on weekends.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="tools" aria-labelledby="h-tools">
+        <div class="chapter-head"><h2 id="h-tools">Tools, Development and Testing Environment</h2></div>
+        <div class="chapter-body">
+        <ul>
+          <li>Python 3.10 or later: standard library support for HTTP requests and JSON processing.</li>
+          <li>pytest: unit and functional testing with a mock LLM.</li>
+          <li>Git and GitHub: version control and evidence of progress.</li>
+          <li>LLM: Qwen through Ollama, or another free model behind the same interface.</li>
+          <li>Paper sources: OpenAlex and arXiv APIs behind a shared PaperSource interface.</li>
+          <li>Development environment: each partner’s Python IDE and operating system.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="conclusion" aria-labelledby="h-conclusion">
+        <div class="chapter-head"><h2 id="h-conclusion">Conclusion</h2></div>
+        <div class="chapter-body">
+        <p>This proposal defines a four-agent system that retrieves academic papers, evaluates their relevance and saves ranked, auditable results. Its central design choice is explicit, bounded feedback: evidence from the Retriever and Processor can revise the search, while typed messages and fixed interfaces keep each decision testable.</p>
+        </div>
+      </section>
+      <section class="chapter" id="ai-use-disclosure" aria-labelledby="h-ai-use-disclosure">
+        <div class="chapter-head"><h2 id="h-ai-use-disclosure">AI-use disclosure</h2></div>
+        <div class="chapter-body">
+        <p>The authors developed the system requirements, agent roles, message flows, decision points and feedback paths through discussion and initial hand-drawn diagrams. These diagrams and detailed written instructions were then entered into Google NotebookLM, which was used to produce the final flowcharts. The authors reviewed each flowchart and corrected any details that did not accurately represent the agreed system design.</p>
+        </div>
+      </section>
+      <section class="chapter" id="references" aria-labelledby="h-references">
+        <div class="chapter-head"><h2 id="h-references">References</h2></div>
+        <div class="chapter-body">
+        <ul>
+          <li>Finin, T., Fritzson, R., McKay, D. and McEntire, R. (1994) ‘KQML as an agent communication language’, in Proceedings of the Third International Conference on Information and Knowledge Management. New York: ACM, pp. 456–463. Available at: <a href="https://doi.org/10.1145/191246.191322" rel="noopener">https://doi.org/10.1145/191246.191322</a> (Accessed: 28 November 2026).</li>
+          <li>Gao, Y., Yu, L. and Li, H. (2026) ‘Large language model agents for autonomous scientific research: A lifecycle survey of methods, systems, benchmarks, and risks’, Journal of Superintelligence, 1(2), article 8. Available at: <a href="https://doi.org/10.3390/superintelligence1020008" rel="noopener">https://doi.org/10.3390/superintelligence1020008</a> (Accessed: 28 November 2026).</li>
+          <li>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and incomplete knowledge’, in Proceedings of the 2014 International Conference on Autonomous Agents and Multi-agent Systems. Richland, SC: International Foundation for Autonomous Agents and Multiagent Systems, pp. 517–524. Available at: <a href="https://ifaamas.csc.liv.ac.uk/Proceedings/aamas2014/aamas/p517.pdf" rel="noopener">https://ifaamas.csc.liv.ac.uk/Proceedings/aamas2014/aamas/p517.pdf</a> (Accessed: 28 November 2026).</li>
+          <li>Searle, J.R. (1969) Speech acts: An essay in the philosophy of language. Cambridge: Cambridge University Press.</li>
+          <li>Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K. and Yao, S. (2023) ‘Reflexion: Language agents with verbal reinforcement learning’, Advances in Neural Information Processing Systems, 36. Available at: <a href="https://doi.org/10.52202/075280-0377" rel="noopener">https://doi.org/10.52202/075280-0377</a> (Accessed: 28 November 2026).</li>
+          <li>van Dinter, R., Catal, C. and Tekinerdogan, B. (2021) ‘A decision support system for automating document retrieval and citation screening’, Expert Systems with Applications, 182, article 115261. Available at: <a href="https://doi.org/10.1016/j.eswa.2021.115261" rel="noopener">https://doi.org/10.1016/j.eswa.2021.115261</a> (Accessed: 28 November 2026).</li>
+          <li>Wilkinson, M.D. et al. (2016) ‘The FAIR Guiding Principles for scientific data management and stewardship’, Scientific Data, 3, article 160018. Available at: <a href="https://doi.org/10.1038/sdata.2016.18" rel="noopener">https://doi.org/10.1038/sdata.2016.18</a> (Accessed: 28 November 2026).</li>
+          <li>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K. and Cao, Y. (2023) ‘ReAct: Synergizing reasoning and acting in language models’, in The Eleventh International Conference on Learning Representations. Available at: <a href="https://arxiv.org/abs/2210.03629" rel="noopener">https://arxiv.org/abs/2210.03629</a> (Accessed: 28 November 2026).</li>
+          <li>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E.P., Zhang, H., Gonzalez, J.E. and Stoica, I. (2023) ‘Judging LLM-as-a-judge with MT-Bench and Chatbot Arena’, Advances in Neural Information Processing Systems, 36. Available at: <a href="https://doi.org/10.52202/075280-2020" rel="noopener">https://doi.org/10.52202/075280-2020</a> (Accessed: 28 November 2026).</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="my-contribution" aria-labelledby="h-my-contribution">
+        <div class="chapter-head"><h2 id="h-my-contribution">My contribution</h2></div>
+        <div class="chapter-body">
+        <p>I proposed the system's design, including the four-agent structure, the two feedback loops and both UML diagrams, and coordinated how we divided the work between us. In the proposal, I wrote the architecture and agent communication section, which explains both figures and our "typed feedback, free content" principle, along with the planner and processor sections. I also set up our first meeting, drafted the team contract and gave feedback on drafts to keep our sections consistent, while my teammate wrote the remaining sections and led the compiling and submission.</p>
+        <p>In the peer evaluation, my teammate rated me 5 (Outstanding) for attending team meetings regularly, contributing meaningfully to team discussions, completing team assignments on time, demonstrating a cooperative and supportive attitude, and contributing significantly to the success of the project, and 4 (Above Average) for preparing work in a quality manner.</p>
+        <p>The planning and division of work are recorded in the <a href="team-meeting-notes.html">Team working record</a>.</p>
+        </div>
+      </section>
+      <section class="chapter" id="feedback" aria-labelledby="h-feedback">
+        <div class="chapter-head"><h2 id="h-feedback">Feedback</h2></div>
+        <div class="chapter-body">
+        <figure class="pullout block">
+          <blockquote>
+            <p>Your proposal demonstrates strong understanding of the research workflow and distinguishes planning, retrieval, relevance assessment and storage clearly. Bounded feedback, communicative acts, LLM judgement and persistent identifiers are connected to relevant literature. Explain more precisely how each component qualifies as an autonomous agent and how the planning approach differs from a conventional controller with tools.</p>
+          </blockquote>
+          <figcaption><cite>Marker’s comment on knowledge and understanding of the topic</cite></figcaption>
+        </figure>
+        <figure class="pullout block">
+          <blockquote>
+            <p>The four-agent design addresses retrieval, processing and offline output, supported by complementary sequence and class diagrams. Typed feedback, interchangeable interfaces and a three-pass limit support feasibility. Specify minimum result counts, relevance and score-stability thresholds, exact output formats, and what users receive when the pass limit is exhausted. Name a development method and measurable acceptance tests.</p>
+          </blockquote>
+          <figcaption><cite>Marker’s comment on application of knowledge and understanding</cite></figcaption>
+        </figure>
+        <figure class="pullout block">
+          <blockquote>
+            <p>You compare a single tool-using agent with the proposed structure and weigh LLM relevance assessment against keyword and embedding methods. Judge bias and the simpler fallback receive thoughtful attention. Strengthen the justification with a concrete model variant, hardware and cost assumptions, an evidence-based call budget, and clearer evaluation of retrieval bias, API failures and malicious retrieved content.</p>
+          </blockquote>
+          <figcaption><cite>Marker’s comment on criticality</cite></figcaption>
+        </figure>
+        <figure class="pullout block">
+          <blockquote>
+            <p>The report is clear and logically organised, uses the required bulleted sections, and integrates two readable diagrams. Citations link consistently to the reference list, and the AI-use disclosure explains diagram preparation and review. Make the technology list more precise and align the diagram data model with stored relevance scores, decisions, reasons and persistent identifiers described in the prose.</p>
+          </blockquote>
+          <figcaption><cite>Marker’s comment on structure and presentation</cite></figcaption>
+        </figure>
+        <figure class="pullout block">
+          <blockquote>
+            <p>You produced a coherent proposal with clear responsibility boundaries and visible feedback paths. Bounded replanning and explained relevance decisions help make the route from the user's research goal to offline evidence auditable.</p>
+          </blockquote>
+          <figcaption><cite>Marker’s comment on what we did well as a team</cite></figcaption>
+        </figure>
+        <figure class="pullout block">
+          <blockquote>
+            <p>Trace one query through normal and failure paths, including insufficient results and reaching the replanning limit. Agree measurable acceptance criteria, a precise message and paper schema, a fixed baseline model and environment, and an incremental testing plan.</p>
+          </blockquote>
+          <figcaption><cite>Marker’s comment on how to improve as a team</cite></figcaption>
+        </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+  <nav class="pagenav" aria-label="Page sequence">
+    <a class="prev" href="team-meeting-notes.html" rel="prev"><span class="dir">Previous</span><span class="name">Team working record</span></a>
+    <a class="next" href="kqml-kif-dialogue.html" rel="next"><span class="dir">Next</span><span class="name">Alice, Bob and the Black Friday TVs</span></a>
+  </nav>
+</main>
+
+<footer>
+  <p><a href="../">Return to Intelligent Agents</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Module 4, Collaborative Learning Discussion 2 on agent communication languages: my initial post, my replies to peers and the tutor, and my summary post on when an ACL earns its overhead.">
+<title>Collaborative Learning Discussion 2 | Mark Martin E-portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../../../assets/css/page.css">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<script src="../../../assets/js/page.js"></script>
+</head>
+<body class="page page--bands" data-paged>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../../../">Mark Martin / E-portfolio</a>
+  <nav class="site-actions" aria-label="Site">
+    <a class="pill" href="../../../#portfolio">Home</a>
+    <a class="pill" href="../">Module hub</a>
+    <details class="pill-menu">
+      <summary class="pill">Modules</summary>
+      <ul>
+        <li><a href="../../../modules/launch-into-computing/">Launch into Computing</a></li>
+        <li><a href="../../../modules/understanding-artificial-intelligence/">Understanding Artificial Intelligence</a></li>
+        <li><a href="../../../modules/numerical-analysis/">Numerical Analysis</a></li>
+        <li><a href="../../../modules/intelligent-agents/">Intelligent Agents</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="opening" aria-labelledby="page-title">
+    <div class="crumbs">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../">Home</a> / <a href="../">Intelligent Agents</a> / <span aria-current="page">Discussion 2</span></nav>
+      <p class="page-label">Collaborative Learning Discussion 2</p>
+    </div>
+    <h1 class="display" id="page-title">When do ACLs earn their overhead?</h1>
+    <div class="opening-rule" aria-hidden="true"></div>
+    <p class="lede">I argued that method calls suit components that are known and trusted, and that an agent communication language earns its cost when agents must agree without exposing what they know. The thread narrowed that claim to limited disclosure between agents with different owners.</p>
+  </section>
+
+  <div class="sheet">
+    <nav class="rail" aria-label="Sections on this page">
+      <p class="rail-label">On this page</p>
+      <ol>
+        <li><a href="#about-this-discussion">About this discussion</a></li>
+        <li><a href="#initial-post">Initial post</a></li>
+        <li><a href="#response-silent-failure">Response to a peer: silent failure</a></li>
+        <li><a href="#reply-where-privacy-matters">Reply to a peer and the tutor: where privacy matters</a></li>
+        <li><a href="#reply-limited-disclosure">Reply to a peer: limited disclosure</a></li>
+        <li><a href="#summary-post">Summary post</a></li>
+        <li><a href="#reply-to-the-tutor">Reply to the tutor</a></li>
+        <li><a href="#learning-outcomes">Learning outcomes for this activity</a></li>
+      </ol>
+    </nav>
+    <div class="chapters">
+      <section class="chapter" id="about-this-discussion" aria-labelledby="h-about-this-discussion">
+        <div class="chapter-head"><h2 id="h-about-this-discussion">About this discussion</h2></div>
+        <div class="chapter-body">
+        <div class="note"><strong>About this page:</strong> Collaborative Learning Discussion 2, 21 November to 3 December 2026. Only my own posts appear. Peers’ posts and the tutor’s comments are not published, and where my posts named a peer or the tutor, the name is replaced with a description in square brackets. A short line in italics gives the context for each reply.</div>
+        <p>Discussion topic: Agent Communication Languages. What are the potential advantages and disadvantages of the use of agent communication languages such as KQML? How do they compare with method invocation in Python or Java?</p>
+        </div>
+      </section>
+      <section class="chapter" id="initial-post" aria-labelledby="h-initial-post">
+        <div class="chapter-head"><h2 id="h-initial-post">Initial post</h2></div>
+        <div class="chapter-body">
+        <p>A Java call such as motor.getTorque() works because the caller already knows the receiver’s public interface. A KQML message asking for the same value states its purpose through a performative and names the ontology that defines its terms. This split between purpose and content comes from speech-act theory (University of Essex Online, n.d.).</p>
+        <p>The advantage I find most interesting is agreement without disclosure. Payne and Tamma (2014) show two agents with private, incomplete ontologies negotiating a shared alignment through dialogue, each revealing only part of what it knows. A method call cannot do this, because a method has to be public before anyone can call it.</p>
+        <p>The same dialogue is also the main cost. Each alignment takes rounds of messages, and those messages only work if agents already agree on performatives and protocols. KQML struggled here, since its performatives and semantics were not defined rigidly enough for implementations to interoperate (University of Essex Online, n.d.). Method invocation therefore remains the better choice when components are known and trusted. ACLs earn their overhead when agents need to cooperate without exposing what they know.</p>
+        <h3>References</h3>
+        <ul>
+          <li>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and incomplete knowledge’, Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems, pp. 517–524.</li>
+          <li>University of Essex Online (n.d.) Agent Communication. Module 4, Unit 5 lecturecast.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="response-silent-failure" aria-labelledby="h-response-silent-failure">
+        <div class="chapter-head"><h2 id="h-response-silent-failure">Response to a peer: silent failure</h2></div>
+        <div class="chapter-body">
+        <p><em>Posted 21 November 2026.</em></p>
+        <p class="post-context"><em>Written on a peer’s initial post arguing that a misinterpreted KQML message can fail silently, where a failed method call produces an observable error.</em></p>
+        <p>Hi [name],</p>
+        <p>Your point that an agent can misinterpret a syntactically valid KQML message without producing an observable error identifies a serious weakness compared with method invocation. Payne and Tamma's (2014) negotiation model suggests one way of reducing this risk. Their agents do not rely on an assumed alignment. Instead, they assert possible correspondences, challenge them, and accept or reject them through dialogue, which makes disagreement visible before the agents depend on it.</p>
+        <p>However, this is only a partial solution. The agents still need enough shared meaning to understand the negotiation protocol itself. If terms within an assertion or rejection are read differently, the silent failure simply moves into the alignment dialogue.</p>
+        <p>Your point about refusal sharpens the contrast. A Java or Python method can throw an exception, but its error handling and expected outcomes are generally predefined. An agent can refuse because a request conflicts with its own goals, which makes refusal part of the conversation rather than a programming error.</p>
+        <h3>Reference</h3>
+        <ul>
+          <li>Payne, T.R. and Tamma, V. (2014) 'Negotiating over ontological correspondences with asymmetric and incomplete knowledge', Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems, pp. 517–524.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="reply-where-privacy-matters" aria-labelledby="h-reply-where-privacy-matters">
+        <div class="chapter-head"><h2 id="h-reply-where-privacy-matters">Reply to a peer and the tutor: where privacy matters</h2></div>
+        <div class="chapter-body">
+        <p><em>Posted 26 November 2026.</em></p>
+        <p class="post-context"><em>A peer replied to my initial post and asked which kinds of systems really need this level of privacy between agents. The module tutor’s feedback on the same post asked for a short KQML example, more primary sources, a mention of FIPA-ACL and complete references. This reply answers both.</em></p>
+        <p>Hi [name],</p>
+        <p>I agree that this level of privacy would be overkill and not useful in every system. If agents belong to the same organisation, trust each other, and already understand the terms in the same way, the extra negotiation could just add delay.</p>
+        <p>I think privacy matters more when agents represent different organisations or users. In finance, for example, agents from different banks might need to compare information about a suspicious transaction without sharing a customer’s complete financial record or revealing all their fraud-detection rules. They would need to share enough information to work together while keeping other information private.</p>
+        <p>Payne and Tamma (2014) give a good example of this. In their study, agents disclosed an average of only 16.76% of their individual correspondences while negotiating an alignment. They revealed what was needed to reach an agreement rather than everything they knew.</p>
+        <p>Your question helped me narrow my original argument. I think privacy-sensitive dialogue is most useful in open systems where agents have different owners or information they cannot fully share. Within one trusted organisation, direct method calls or simpler messages would probably make more sense.</p>
+        <p>[The tutor], thank you as well for the feedback, including your comment on my use of Payne and Tamma (2014). I agree that a KQML example makes the comparison with Java clearer. Adapting the ask-one format described by Labrou, Finin and Peng (1999), a simplified version would be:</p>
+        <pre class="code-block block" tabindex="0" aria-label="A simplified KQML ask-one message"><code>(ask-one :receiver motor-agent :content (torque motor-1 ?value) :ontology motor-ontology)</code></pre>
+        <p>The ask-one shows that the sender is asking a question, while :ontology motor-ontology identifies the ontology assumed by the query. This gives the request more context than calling motor.getTorque(). However, naming an ontology does not guarantee that independently developed agents will give every term the same meaning.</p>
+        <p>You also mentioned FIPA-ACL. Labrou, Finin and Peng (1999) explain that FIPA-ACL provides formal semantics for each communicative act based on modal logic. They also identify problems and limitations shared by both FIPA-ACL and KQML. This may make the purpose of the message clearer, but agents can still interpret its content differently.</p>
+        <h3>References</h3>
+        <ul>
+          <li>Labrou, Y., Finin, T. and Peng, Y. (1999) ‘Agent communication languages: the current landscape’, IEEE Intelligent Systems, 14(2), pp. 45–52.</li>
+          <li>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and incomplete knowledge’, Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems, pp. 517–524. doi: 10.5555/2615731.2615816.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="reply-limited-disclosure" aria-labelledby="h-reply-limited-disclosure">
+        <div class="chapter-head"><h2 id="h-reply-limited-disclosure">Reply to a peer: limited disclosure</h2></div>
+        <div class="chapter-body">
+        <p><em>Posted 2 December 2026.</em></p>
+        <p class="post-context"><em>A second peer argued that my advantage was really agreement with limited disclosure, questioned my point that a method has to be public, and asked who should decide what an agent may never reveal: the shared protocol or each bank.</em></p>
+        <p>Hi [name],</p>
+        <p>Thank you for the three points. Over the past year your posts have often made me rethink my position, and this thread is no exception. I agree that "limited disclosure" is the better description. Your point about method calls is also fair: a public method exposes its name and parameters, but not its internal logic or everything the component knows. The real distinction is the negotiation protocol rather than how each message is transported.</p>
+        <p>On your question, I think the shared protocol should set the general rules about what can be requested, but each bank should have final control over what its agent discloses. A shared protocol cannot account for every bank's legal, security, or internal risk requirements. The local rule does not need to override the protocol, though, as long as the protocol allows an agent to refuse a request. FIPA ACL includes a refuse act for this purpose (FIPA, 2002).</p>
+        <p>The difficulty is that too many local restrictions could prevent the agents from reaching an agreement. Your idea of storing alignments may help here, since an alignment reached once would not need to be renegotiated in every conversation. However, each bank would still need to decide whether an alignment agreed for one case is safe to reuse in another, since what was safe to reveal once may not be safe again.</p>
+        <h3>References</h3>
+        <ul>
+          <li>FIPA (2002) FIPA Communicative Act Library Specification (SC00037J). Geneva: Foundation for Intelligent Physical Agents. Available at: <a href="http://www.fipa.org/specs/fipa00037/SC00037J.html" rel="noopener">http://www.fipa.org/specs/fipa00037/SC00037J.html</a></li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="summary-post" aria-labelledby="h-summary-post">
+        <div class="chapter-head"><h2 id="h-summary-post">Summary post</h2></div>
+        <div class="chapter-body">
+        <p>My original argument was that method calls make sense when components are known and trusted, while agent communication languages justify their added cost when agents need to agree without exposing what they know. Payne and Tamma (2014) showed how agents with private and incomplete ontologies could negotiate a shared alignment through dialogue.</p>
+        <p>The discussion narrowed that argument in three ways. First, [the first peer’s] question made me think more carefully about where privacy actually matters. If agents belong to the same organisation, trust each other, and already understand the terms in the same way, the extra negotiation may add delay without providing much benefit. Privacy becomes more valuable in open systems where agents represent different organisations or users. In the bank example, agents could compare a suspicious transaction without sharing full customer records or fraud rules.</p>
+        <p>Second, [the second peer] pointed out that “limited disclosure” is more accurate than “agreement without disclosure.” The agents in their study still revealed an average of 16.76% of their correspondences (Payne and Tamma, 2014). The advantage is not complete secrecy, but control over how much the agents reveal during the negotiation.</p>
+        <p>[The second peer] also made me reconsider my comparison with method calls. A public method exposes its name and parameters, but it does not necessarily reveal its internal logic or everything the component knows. The real difference is therefore the negotiation protocol rather than how each message is transported. [The tutor’s] suggestion to add an ask-one example showed what an ACL message adds even before any negotiation: the performative states that the sender is asking a question, and the named ontology gives context for the content. FIPA ACL gives communicative acts clearer semantics, although agents can still interpret the content differently (Labrou, Finin and Peng, 1999).</p>
+        <p>This leaves the question of who controls disclosure. I think the shared protocol should set the general rules about what can be requested, while each organisation decides what its agent may reveal. FIPA ACL’s refuse act allows an agent to reject a request without stepping outside the protocol (FIPA, 2002). However, too many local restrictions could still prevent agreement. [The second peer’s] idea of storing alignments may reduce repeated negotiation and disclosure, but an organisation would still need to decide whether an alignment agreed in one case is safe to reuse in another.</p>
+        <p>My revised position is that ACLs earn their overhead when agents with different owners need to negotiate while controlling what they reveal. Within one trusted organisation, method calls or simpler messages will usually be enough.</p>
+        <h3>References</h3>
+        <ul>
+          <li>FIPA (2002) FIPA Communicative Act Library Specification (SC00037J). Geneva: Foundation for Intelligent Physical Agents. Available at: <a href="http://www.fipa.org/specs/fipa00037/SC00037J.html" rel="noopener">http://www.fipa.org/specs/fipa00037/SC00037J.html</a></li>
+          <li>Labrou, Y., Finin, T. and Peng, Y. (1999) ‘Agent communication languages: the current landscape’, IEEE Intelligent Systems, 14(2), pp. 45–52.</li>
+          <li>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and incomplete knowledge’, Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems, pp. 517–524. doi: 10.5555/2615731.2615816.</li>
+        </ul>
+        </div>
+      </section>
+      <section class="chapter" id="reply-to-the-tutor" aria-labelledby="h-reply-to-the-tutor">
+        <div class="chapter-head"><h2 id="h-reply-to-the-tutor">Reply to the tutor</h2></div>
+        <div class="chapter-body">
+        <p><em>Posted 3 December 2026.</em></p>
+        <p class="post-context"><em>The module tutor commented on my summary post and asked how I would decide when a stored alignment should be reused, and when it should expire or be renegotiated.</em></p>
+        <p>Thank you, [name]. I think the decision should depend on whether anything important has changed. A stored alignment could be reused when the same agents, terms and purpose are involved. It should be renegotiated when the ontology changes, a new agent joins, or the privacy risk is different, and it should expire after a set period in case something has changed that no one announced. Expiry also keeps humans in the loop, since without it the tendency is to let the alignment run on its own with fewer checks.</p>
+        </div>
+      </section>
+      <section class="chapter" id="learning-outcomes" aria-labelledby="h-learning-outcomes">
+        <div class="chapter-head"><h2 id="h-learning-outcomes">Learning outcomes for this activity</h2></div>
+        <div class="chapter-body">
+          <ul>
+            <li>An understanding of the main agent models in use today and their grounding in artificial intelligence research.</li>
+            <li>The knowledge and skills required to develop, deploy and evaluate the tools and techniques of intelligent systems to solve real-world problems.</li>
+            <li>An understanding of contemporary research issues in the area of intelligent agent systems.</li>
+          </ul>
+          <p>On the module page this is evidence for:</p>
+          <ul>
+            <li>Identify and critically analyse agent-based systems, differentiating between architectures and approaches. <a href="../#outcome-1">See it on the module page</a></li>
+            <li>Apply and critically evaluate intelligent agent techniques to real-world problems, particularly where technical risk and uncertainty is involved. <a href="../#outcome-2">See it on the module page</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  <nav class="pagenav" aria-label="Page sequence">
+    <a class="prev" href="discussion-summaries.html" rel="prev"><span class="dir">Previous</span><span class="name">Collaborative Learning Discussion 1</span></a>
+    <a class="next" href="team-meeting-notes.html" rel="next"><span class="dir">Next</span><span class="name">Team working record</span></a>
+  </nav>
+</main>
+
+<footer>
+  <p><a href="../">Return to Intelligent Agents</a></p>
+</footer>
+</body>
+</html>
