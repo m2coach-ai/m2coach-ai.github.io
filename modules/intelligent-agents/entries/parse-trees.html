@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Module 4, Unit 8: constituency-based parse trees, drawn by hand, for three sentences, with two trees for the sentence that can be read two ways.">
+<title>Parse trees | Mark Martin E-portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../../../assets/css/page.css">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<script src="../../../assets/js/page.js"></script>
+</head>
+<body class="page page--bands" data-paged>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../../../">Mark Martin / E-portfolio</a>
+  <nav class="site-actions" aria-label="Site">
+    <a class="pill" href="../../../#portfolio">Home</a>
+    <a class="pill" href="../">Module hub</a>
+    <details class="pill-menu">
+      <summary class="pill">Modules</summary>
+      <ul>
+        <li><a href="../../../modules/launch-into-computing/">Launch into Computing</a></li>
+        <li><a href="../../../modules/understanding-artificial-intelligence/">Understanding Artificial Intelligence</a></li>
+        <li><a href="../../../modules/numerical-analysis/">Numerical Analysis</a></li>
+        <li><a href="../../../modules/intelligent-agents/">Intelligent Agents</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="opening" aria-labelledby="page-title">
+    <div class="crumbs">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../">Home</a> / <a href="../">Intelligent Agents</a> / <span aria-current="page">Parse trees</span></nav>
+      <p class="page-label">Unit 8 / Formative activity</p>
+    </div>
+    <h1 class="display" id="page-title">Constituency-based parse trees</h1>
+    <div class="opening-rule" aria-hidden="true"></div>
+    <p class="lede">Each sentence split into its subject and its action, then into smaller groups until each word is reached. The third sentence needs two trees.</p>
+  </section>
+
+  <div class="sheet">
+    <nav class="rail" aria-label="Sections on this page">
+      <p class="rail-label">On this page</p>
+      <ol>
+        <li><a href="#about-this-activity">About this activity</a></li>
+        <li><a href="#rules-and-labels">Rules and labels</a></li>
+        <li><a href="#tree-1">The government raised interest rates.</a></li>
+        <li><a href="#tree-2">The internet gives everyone a voice.</a></li>
+        <li><a href="#tree-3">The man saw the dog with the telescope.</a></li>
+        <li><a href="#learning-outcomes">Learning outcomes for this activity</a></li>
+      </ol>
+    </nav>
+    <div class="chapters">
+
+      <section class="chapter" id="about-this-activity" aria-labelledby="h-about-this-activity">
+        <div class="chapter-head"><h2 id="h-about-this-activity">About this activity</h2></div>
+        <div class="chapter-body">
+          <p><strong>The task:</strong> Create a constituency-based parse tree for the following phrases: “The government raised interest rates.” “The internet gives everyone a voice.” “The man saw the dog with the telescope.”</p>
+          <p>I watched YouTube videos, then took the sentences and broke them down in OneNote, as I work better like it's on paper.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="rules-and-labels" aria-labelledby="h-rules-and-labels">
+        <div class="chapter-head"><h2 id="h-rules-and-labels">Rules and labels</h2></div>
+        <div class="chapter-body">
+          <p>From my notes, before drawing the trees.</p>
+          <div class="thread block">
+            <p>Rules: Start with entire sentence. Separate subject NP. Separate action section VP. Break those into smaller groups. Keep going until each word reached.</p>
+            <p class="source-line">My notes, Unit 8.</p>
+          </div>
+          <div class="table-wrap block"><table class="data-table">
+            <caption class="visually-hidden">The labels used in the trees and what each one means</caption>
+            <thead><tr><th scope="col">Label</th><th scope="col">Name</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>n</td><td>noun</td><td>person, place, thing or idea</td></tr>
+              <tr><td>v</td><td>verb</td><td>action</td></tr>
+              <tr><td>Det</td><td>Determiner</td><td>the, a or an</td></tr>
+              <tr><td>p</td><td>preposition</td><td>words like: with, in, on, under</td></tr>
+              <tr><td>pro</td><td>pronoun</td><td></td></tr>
+              <tr><td>np</td><td>noun phrase</td><td>a noun and words belonging to it</td></tr>
+              <tr><td>vp</td><td>verb phrase</td><td>a verb and words belonging to it</td></tr>
+              <tr><td>pp</td><td>prepositional phrase</td><td>a preposition followed by a noun phrase</td></tr>
+              <tr><td>S</td><td>complete sentence</td><td></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="tree-1" aria-labelledby="h-tree-1">
+        <div class="chapter-head"><h2 id="h-tree-1">The government raised interest rates.</h2></div>
+        <div class="chapter-body">
+          <figure class="figure block">
+            <img src="../../../assets/img/module-4/parse-tree-1.webp" width="770" height="519" alt="Constituency-based parse tree for the sentence: The government raised interest rates. The sentence divides into a noun phrase, The government, and a verb phrase, raised interest rates." loading="lazy" decoding="async">
+            <figcaption><span class="figure-label">Figure 1.</span> Constituency-based parse tree for “The government raised interest rates.”</figcaption>
+            <details class="figure-text">
+              <summary>Text description of Figure 1</summary>
+              <pre class="code-block"><code>[S [NP [Det The] [N government]]
+   [VP [V raised]
+       [NP [N interest] [N rates]]]]</code></pre>
+            </details>
+          </figure>
+          <div class="thread block">
+            <p>NP = The government. VP = raised interest rates. PP = none. Interest and rates both nouns.</p>
+            <p class="source-line">My notes, Unit 8.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="tree-2" aria-labelledby="h-tree-2">
+        <div class="chapter-head"><h2 id="h-tree-2">The internet gives everyone a voice.</h2></div>
+        <div class="chapter-body">
+          <figure class="figure block">
+            <img src="../../../assets/img/module-4/parse-tree-2.webp" width="886" height="577" alt="Constituency-based parse tree for the sentence: The internet gives everyone a voice. The sentence divides into a noun phrase and a verb phrase; the verb phrase holds the verb gives and two noun phrases, everyone and a voice." loading="lazy" decoding="async">
+            <figcaption><span class="figure-label">Figure 2.</span> Constituency-based parse tree for “The internet gives everyone a voice.”</figcaption>
+            <details class="figure-text">
+              <summary>Text description of Figure 2</summary>
+              <pre class="code-block"><code>[S [NP [Det The] [N internet]]
+   [VP [V gives]
+       [NP [Pro everyone]]
+       [NP [Det a] [N voice]]]]</code></pre>
+            </details>
+          </figure>
+          <div class="thread block">
+            <p>Everyone is pronoun so NP.</p>
+            <p class="source-line">My notes, Unit 8.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="tree-3" aria-labelledby="h-tree-3">
+        <div class="chapter-head"><h2 id="h-tree-3">The man saw the dog with the telescope.</h2></div>
+        <div class="chapter-body">
+          <div class="thread block">
+            <p>Need 2 trees.</p>
+            <p class="source-line">My notes, Unit 8.</p>
+          </div>
+          <figure class="figure block">
+            <img src="../../../assets/img/module-4/parse-tree-3a.webp" width="600" height="836" alt="Parse tree 3a for: The man saw the dog with the telescope, labelled: The man used the telescope to see the dog. The verb phrase holds three parts: saw, the dog, and with the telescope." loading="lazy" decoding="async">
+            <figcaption><span class="figure-label">Figure 3.</span> Tree 3a: “The man used the telescope to see the dog.”</figcaption>
+            <details class="figure-text">
+              <summary>Text description of Figure 3</summary>
+              <pre class="code-block"><code>[S [NP [Det The] [N man]]
+   [VP [V saw]
+       [NP [Det the] [N dog]]
+       [PP [P with]
+           [NP [Det the] [N telescope]]]]]</code></pre>
+            </details>
+          </figure>
+          <figure class="figure block">
+            <img src="../../../assets/img/module-4/parse-tree-3b.webp" width="705" height="826" alt="Parse tree 3b for: The man saw the dog with the telescope, labelled: The dog has the telescope. The verb phrase holds two parts: saw, and one noun phrase that contains both the dog and with the telescope." loading="lazy" decoding="async">
+            <figcaption><span class="figure-label">Figure 4.</span> Tree 3b: “The dog has the telescope.”</figcaption>
+            <details class="figure-text">
+              <summary>Text description of Figure 4</summary>
+              <pre class="code-block"><code>[S [NP [Det The] [N man]]
+   [VP [V saw]
+       [NP [NP [Det the] [N dog]]
+           [PP [P with]
+               [NP [Det the] [N telescope]]]]]]</code></pre>
+            </details>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="learning-outcomes" aria-labelledby="h-learning-outcomes">
+        <div class="chapter-head"><h2 id="h-learning-outcomes">Learning outcomes for this activity</h2></div>
+        <div class="chapter-body">
+          <ul>
+            <li>The knowledge and skills required to develop, deploy and evaluate the tools and techniques of intelligent systems to solve real-world problems.</li>
+            <li>An understanding of contemporary research issues in the area of intelligent agent systems.</li>
+          </ul>
+          <p>On the module page this is evidence for:</p>
+          <ul>
+            <li>Identify and critically analyse agent-based systems, differentiating between architectures and approaches. <a href="../#outcome-1">See it on the module page</a></li>
+            <li>Apply and critically evaluate intelligent agent techniques to real-world problems, particularly where technical risk and uncertainty is involved. <a href="../#outcome-2">See it on the module page</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  <nav class="pagenav" aria-label="Page sequence">
+    <a class="prev" href="kqml-kif-dialogue.html" rel="prev"><span class="dir">Previous</span><span class="name">Alice, Bob and the Black Friday TVs</span></a>
+  </nav>
+</main>
+
+<footer>
+  <p><a href="../">Return to Intelligent Agents</a></p>
+</footer>
+</body>
+</html>
