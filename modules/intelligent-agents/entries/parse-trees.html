@@ -61,6 +61,7 @@
         <li><a href="#tree-1">The government raised interest rates.</a></li>
         <li><a href="#tree-2">The internet gives everyone a voice.</a></li>
         <li><a href="#tree-3">The man saw the dog with the telescope.</a></li>
+        <li><a href="#after-the-seminar">After the seminar</a></li>
         <li><a href="#learning-outcomes">Learning outcomes for this activity</a></li>
       </ol>
     </nav>
@@ -172,6 +173,29 @@
                [NP [Det the] [N telescope]]]]]]</code></pre>
             </details>
           </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="after-the-seminar" aria-labelledby="h-after-the-seminar">
+        <div class="chapter-head"><h2 id="h-after-the-seminar">After the seminar</h2></div>
+        <div class="chapter-body">
+          <p>I could not attend the live seminar, so I watched the recording and emailed the module tutor two questions. His reply is quoted word for word with his agreement.</p>
+          <figure class="pullout pullout--extract block">
+            <blockquote>
+              <p>I noticed that your slides used bracket notation, but I drew the parse trees by hand because the visual layout helped me understand the two possible meanings. Is it okay that I completed the activity this way? This is also how I currently have it posted in my e-portfolio.</p>
+              <p>When a sentence has two valid parse trees, such as “The man saw the dog with the telescope,” how does a modern language model decide which meaning was intended? Does it still use a parse-tree structure, or does it rely more on context and learned probabilities?</p>
+            </blockquote>
+            <figcaption><cite>Email to the module tutor, December 2026 (excerpt)</cite></figcaption>
+          </figure>
+          <figure class="pullout block">
+            <blockquote>
+              <p>Yes, that’s absolutely fine. Bracket notation and a drawn tree show exactly the same structure, so drawing them by hand is a good way to understand it. Your tree for “the dog has the telescope” is correct, since the phrase “with the telescope” attaches to the noun phrase “the dog”. If you like, you could add the bracket version next to the drawing in your e-portfolio, to show that you can move between the two.</p>
+              <p>A modern language model doesn’t build a parse tree and pick one. It relies on context and on patterns learned from huge amounts of text. Its attention mechanism picks up which words relate to which, so some grammatical structure ends up encoded inside the model, and researchers have shown this with probing experiments. For your example, it would likely favour “the man used the telescope”, because that is a more common pattern than a dog having one. If the surrounding sentences point the other way, it can change its choice.</p>
+              <p>The difference from a parser is that the model gives no explicit tree and no guarantee. When the context doesn’t settle the meaning, it just chooses the most probable reading, and a well-designed system should ask for clarification.</p>
+            </blockquote>
+            <figcaption><cite>Reply from the module tutor, 9 December 2026 (excerpt)</cite></figcaption>
+          </figure>
+          <p>The bracket version of each tree is in the text description under its figure.</p>
         </div>
       </section>
 
