@@ -40,13 +40,13 @@ typography:
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "ui-monospace, Consolas, monospace"
+    fontFamily: "ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace"
     fontSize: "0.74rem"
     fontWeight: 500
     letterSpacing: "0.08em"
     textTransform: "uppercase"
   code:
-    fontFamily: "ui-monospace, Consolas, monospace"
+    fontFamily: "ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace"
     fontSize: "14px"
     lineHeight: 1.6
 rounded:
@@ -81,7 +81,9 @@ Colour means something, on both pages.
 - **Blue** means checked: every link, the "Where to see it" notes, anything a reader can follow up. `#1b3fb5` on light pages; `#a9bfff` as text on the dark landing page.
 - Everything else is white and greys on near-black (landing), or ink on a pale page (reading pages).
 
-Neither colour is decoration, and each sits beside words that say what it means. Do not add a third accent. Use the custom properties in `:root` of each stylesheet; do not hard-code new colours.
+Neither colour is decoration, and each sits beside words that say what it means. Do not add a third accent to text, links, buttons or data.
+
+**Atmosphere** is the one exception, and only on the landing page: the dusk hero with its layered ridges, the colour band with its shimmering edge lines, film grain, and a soft glow of a different colour behind each module's scene (amber, violet, teal, blue). These colours carry no meaning, never sit on data, and never sit behind running text. White text over them still meets AA (3:1 for the large band text). Use the custom properties in `:root` of each stylesheet; do not hard-code new colours.
 
 Text meets WCAG AA: 4.5:1 for body text, 3:1 for large text. Grey text on the dark landing page is the place this most often fails, so check it.
 
@@ -112,7 +114,8 @@ Motion is plain CSS and a little JavaScript. No animation library.
 
 Landing page:
 - the header becomes a floating bar once the page scrolls;
-- the hero drifts back and fades as it scrolls away;
+- the hero drifts back and fades as it scrolls away, and its ridges move at different speeds;
+- the band's colours drift slowly and its edge lines shimmer;
 - each scene's words stay pinned on wide screens;
 - the scene in view comes into focus and the others dim (only when the script runs);
 - figures start tilted and settle flat, and demonstrations lift in, as they scroll into view. Scroll-driven where the browser supports it, otherwise triggered by the script.
