@@ -1,8 +1,7 @@
 # Inner-page components
 
-Reusable building blocks for the portfolio's inner pages. All styling is in `assets/css/page.css`; the only script is `assets/js/page.js` (section-list highlight, one-time reveal, table scroll hint). Every component works without JavaScript.
+Reusable building blocks for the portfolio's inner pages. All styling is in `assets/css/page.css`; the only script is `assets/js/page.js` (section-list highlight, paged reading, table scroll hint, Modules menu). Every component works without JavaScript. Look and motion are described in `DESIGN.md`.
 
-A temporary visual test page lives in `_component-gallery/index.html` (GitHub Pages does not publish folders that start with an underscore). Delete it once the components are approved.
 
 ## Rules that apply to every component
 
@@ -67,11 +66,11 @@ A temporary visual test page lives in `_component-gallery/index.html` (GitHub Pa
 </figure>
 ```
 
-- **Variant:** add `pullout--extract` for an extract that is not a spoken or written opinion (the text is set upright instead of italic).
+- **Variant:** add `pullout--extract` for an extract that is not a spoken or written opinion (the text is set a little smaller).
 - **Required:** `figure.pullout`, `blockquote > p`, `figcaption` naming the source. **Optional:** `block`, `<time>`, a link to the full evidence.
 - **Accessibility:** quotation semantics (`blockquote`, `cite`, `time`). Every block has a caption with its source. Do not use colour alone to mark it; the rules above and below remain visible.
 - **Mobile:** padding tightens; text wraps within the page width.
-- **Reduced motion:** the one-time reveal is off.
+- **Reduced motion:** the scroll-in ease is off.
 - **Content rules:** quote exactly. If you must trim, mark the cut with an ellipsis in square brackets and link to the full text. Name a peer only with written permission; otherwise write "a peer". Never quote private feedback.
 
 ## 3. Feedback and revision timeline
@@ -97,7 +96,7 @@ A temporary visual test page lives in `_component-gallery/index.html` (GitHub Pa
 - **Required:** `ol.timeline`, `li.timeline-item`, `time.timeline-when`, `div.timeline-main`, `p.timeline-kind`, `p.timeline-title`. **Optional:** `p.timeline-body`, `block`, links.
 - **Accessibility:** an ordered list in oldest-first order with an `aria-label` that says so. The step type is written text (`timeline-kind`), so meaning never depends on colour or position. `<time>` carries a machine-readable date.
 - **Mobile:** each entry stacks as date, kind, title, body. The line and dot stay on the left.
-- **Reduced motion:** no motion of its own; the one-time reveal is off.
+- **Reduced motion:** no motion of its own; the scroll-in ease is off.
 - **Content rules:** every date is a verified date. Use the kinds "Feedback received", "Response" and "Revision" only for things that happened. State the reason when you did not adopt a suggestion.
 
 ## 4. Meeting and study timelines
@@ -151,7 +150,7 @@ A temporary visual test page lives in `_component-gallery/index.html` (GitHub Pa
 - **Images below the first screen** use `loading="lazy"` and `decoding="async"`. The first image in view must not be lazy. Keep each image under about 150 KB and 1600 px wide, preferably WebP or AVIF with a fallback.
 - **Accessibility:** meaningful alt text; a visible caption; a text equivalent for data. An inline SVG figure uses `role="img"` with `aria-labelledby` pointing at its `<title>` and `<desc>`.
 - **Mobile:** the image scales to the page width and keeps its aspect ratio (no horizontal scroll); the caption wraps.
-- **Reduced motion:** the one-time reveal is off.
+- **Reduced motion:** the scroll-in ease is off.
 - **Content rules:** the caption states what the figure shows and where it came from. Do not crop or edit a figure so that it changes the result. Do not include identifying details of other people.
 
 ## 6. Accessible download and source links

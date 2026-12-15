@@ -1,7 +1,8 @@
-// Inner pages: small progressive enhancements. Every page works without this script.
-// Loaded in the <head> (it is tiny) so the first part can run before the page is first shown.
+// Reading pages: small progressive enhancements. Every page works without this script.
 (function () {
   'use strict';
+
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   // Arrows are small drawn icons, not text characters, and are hidden from screen readers.
   var ARROWS = { left: 'M13 8H3M7 4 3 8l4 4', right: 'M3 8h10M9 4l4 4-4 4', up: 'M8 13V3M4 7l4-4 4 4' };
@@ -11,21 +12,9 @@
     el.insertAdjacentHTML(after ? 'beforeend' : 'afterbegin', arrow(dir));
   }
 
-  // 0. Arriving from the book: the homepage leaves a note in sessionStorage when it hands its paper layer over.
-  //    Tag the view transition so the page replaces the desk at once, under the paper layer, instead of letting
-  //    the darkened desk show through while the page fades in (see page.css).
-  addEventListener('pagereveal', function (e) {
-    try {
-      if (e.viewTransition && e.viewTransition.types && sessionStorage.getItem('book-handoff')) {
-        e.viewTransition.types.add('handoff');
-        sessionStorage.removeItem('book-handoff');
-      }
-    } catch (_) { /* storage or types unavailable: the normal cross-fade is used */ }
-  });
-
-  // 3. Tables that are wider than the screen say so (runs first, so it works even without IntersectionObserver).
+  // Tables wider than the screen say so.
   function tableHints() {
-    Array.prototype.slice.call(document.querySelectorAll('.table-wrap')).forEach(function (wrap) {
+    each(document.querySelectorAll('.table-wrap'), function (wrap) {
       var hint = null;
       var check = function () {
         var wide = wrap.scrollWidth > wrap.clientWidth + 1;
@@ -38,7 +27,7 @@
     });
   }
 
-  // 4. A way back on long pages: the section list carries "back" links, and narrow screens get a floating Top button.
+  // A way back on long pages: the section list carries "back" links, and narrow screens get a floating Top button.
   function wayBack() {
     var sheet = document.querySelector('.sheet'); if (!sheet) return;
     var pills = document.querySelectorAll('.site-actions a.pill'), hub = pills[pills.length - 1];
@@ -59,20 +48,26 @@
     addEventListener('scroll', tick, { passive: true }); tick();
   }
 
-  // 5. Modules menu: mark the module being read, and close the menu on Escape or a click elsewhere.
+  // Modules menu: mark the module being read, and close the menu on Escape or a click elsewhere.
   function modulesMenu() {
     var menu = document.querySelector('.pill-menu'); if (!menu) return;
-    Array.prototype.slice.call(menu.querySelectorAll('a')).forEach(function (a) {
+    each(menu.querySelectorAll('a'), function (a) {
       if (location.pathname.indexOf(new URL(a.href, location.href).pathname) === 0) a.setAttribute('aria-current', 'page');
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
     document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   }
 
-  // 6. Paged reading (opt-in: <body data-paged>). Each section becomes one page of the book, turned with the
-  //    section list, the page controls or the arrow keys. Without this script the page is the ordinary long page.
-  //    Every section keeps its own address (#id), "Show everything on one page" restores the long page, and
-  //    printing always prints everything.
+  // The header gains a hairline once the page has scrolled under it.
+  function headerShadow() {
+    var head = document.querySelector('.site-header'); if (!head) return;
+    var tick = function () { head.classList.toggle('is-scrolled', window.scrollY > 8); };
+    addEventListener('scroll', tick, { passive: true }); tick();
+  }
+
+  // Paged reading (opt-in: <body data-paged>). Each section shows on its own, turned with the section list,
+  // the page controls or the arrow keys. Every section keeps its own address (#id), "Show everything on one page"
+  // restores the long page, and printing always prints everything. Without this script the page is one long page.
   function paged() {
     if (!document.body.hasAttribute('data-paged')) return false;
     var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapters > .chapter'));
@@ -82,14 +77,14 @@
     var current = -1, all = false;
     try { all = sessionStorage.getItem('paged-all') === '1'; } catch (_) {}
 
-    var nav = document.createElement('nav'); nav.className = 'leafnav'; nav.setAttribute('aria-label', 'Pages of this entry');
+    var nav = document.createElement('nav'); nav.className = 'pager'; nav.setAttribute('aria-label', 'Pages of this entry');
     var mk = function (cls) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; return b; };
-    var prev = mk('leaf-turn leaf-prev'), next = mk('leaf-turn leaf-next'), toggle = mk('leaf-all');
-    var folio = document.createElement('p'); folio.className = 'leaf-folio'; folio.setAttribute('aria-live', 'polite');
-    nav.appendChild(prev); nav.appendChild(folio); nav.appendChild(next); nav.appendChild(toggle);
+    var prev = mk('pager-turn pager-prev'), next = mk('pager-turn pager-next'), toggle = mk('pager-all');
+    var count = document.createElement('p'); count.className = 'pager-count'; count.setAttribute('aria-live', 'polite');
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next); nav.appendChild(toggle);
     holder.appendChild(nav);
-    var mark = document.createElement('div'); mark.className = 'leaf-mark'; mark.setAttribute('aria-hidden', 'true');
-    var fill = document.createElement('span'); mark.appendChild(fill); holder.insertBefore(mark, holder.firstChild);
+    var bar = document.createElement('div'); bar.className = 'pager-progress'; bar.setAttribute('aria-hidden', 'true');
+    var fill = document.createElement('span'); bar.appendChild(fill); holder.insertBefore(bar, holder.firstChild);
 
     var title = function (i) { var h = chapters[i].querySelector('h2'); return h ? h.textContent.trim() : ''; };
     var indexOf = function (id) {
@@ -108,23 +103,22 @@
       links.forEach(function (a) {
         if (!all && indexOf(a.getAttribute('href').slice(1)) === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
-      prev.hidden = next.hidden = folio.hidden = mark.hidden = all;
+      prev.hidden = next.hidden = count.hidden = bar.hidden = all;
       fill.style.transform = 'scaleX(' + ((current + 1) / chapters.length) + ')';
       if (!all) {
         turnLabel(prev, true, current - 1); turnLabel(next, false, current + 1);
-        folio.textContent = 'Page ' + (current + 1) + ' of ' + chapters.length;
+        count.textContent = 'Page ' + (current + 1) + ' of ' + chapters.length;
       }
       toggle.textContent = all ? 'Read one page at a time' : 'Show everything on one page';
     };
     var go = function (i, opts) {
       opts = opts || {};
       if (i < 0 || i >= chapters.length) return;
-      var dir = i < current ? 'back' : 'forward';
       current = i; render();
-      chapters[i].setAttribute('data-turn', dir);
+      chapters[i].setAttribute('data-turn', '');
       if (opts.hash !== false) { try { history.replaceState(null, '', '#' + chapters[i].id); } catch (_) {} }
       if (opts.focus) {
-        var top = chapters[i].getBoundingClientRect().top + window.scrollY - 16;
+        var top = chapters[i].getBoundingClientRect().top + window.scrollY - 80;
         window.scrollTo({ top: top });
         var h = chapters[i].querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       }
@@ -165,42 +159,30 @@
     return true;
   }
 
+  // On a long page, the section list marks the section in view.
+  function sectionSpy() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+    if (!links.length) return;
+    var visible = {};
+    var mark = function () {
+      var current = null;
+      links.forEach(function (a) { if (current === null && visible[a.getAttribute('href').slice(1)]) current = a; });
+      links.forEach(function (a) { if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      mark();
+    }, { rootMargin: '-20% 0px -55% 0px' });
+    links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) spy.observe(el); });
+  }
+
   function enhance() {
     tableHints();
     wayBack();
     modulesMenu();
-    if (paged()) return;
-    if (!('IntersectionObserver' in window)) return;
-
-    // 1. The optional section list marks the section in view (aria-current).
-    var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
-    if (links.length) {
-      var visible = {};
-      var mark = function () {
-        var current = null;
-        links.forEach(function (a) { if (current === null && visible[a.getAttribute('href').slice(1)]) current = a; });
-        links.forEach(function (a) { if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      };
-      var spy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
-        mark();
-      }, { rootMargin: '-20% 0px -55% 0px' });
-      links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) spy.observe(el); });
-    }
-
-    // 2. Evidence blocks used to fade in on scroll. Turned off so quotes, figures and tables are always visible
-    //    (screenshots, printing and fast scrolling caught them blank). The code below is kept but never runs.
-    return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
-    if (!blocks.length) return;
-    document.documentElement.classList.add('reveal-ready');
-    var show = function (el) { el.classList.add('seen'); };
-    var reveal = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); reveal.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    blocks.forEach(function (b) { reveal.observe(b); });
-    setTimeout(function () { blocks.forEach(show); }, 6000);   // nothing stays hidden, whatever happens
+    headerShadow();
+    if (!paged()) sectionSpy();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance); else enhance();

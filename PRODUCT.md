@@ -26,7 +26,7 @@ An e-portfolio for Mark Martin's postgraduate computing and artificial intellige
 
 ## Operating Context
 
-- Live site: https://m2coach-ai.github.io/ (GitHub Pages, project repository `m2coach-ai.github.io`, main branch `main`; the question-led version is developed on `question-first`, the desk-and-book version on `enhancements`).
+- Live site: https://m2coach-ai.github.io/ (GitHub Pages, project repository `m2coach-ai.github.io`, main branch `main`; the question-led version is developed on `question-first`; the dark-landing, light-reading redesign on `redesign`; the retired desk-and-book version on `enhancements`).
 - Static HTML, CSS and JavaScript with no build step and no external libraries.
 - Coursework and its source material live in a separate local folder; module READMEs there map units, files, marks and feedback. The master notes file for marks and feedback is `_portfolio-notes/Dig portfolio things essex modules webpage.docx`, with `marks-and-feedback-transcribed.md` for screenshots (per that folder's CLAUDE.md).
 - Evidence is published as separate pages per artefact so each can be linked directly.
@@ -48,7 +48,7 @@ An e-portfolio for Mark Martin's postgraduate computing and artificial intellige
 ## Brand Commitments
 
 - The homepage is built on one question, "It ran. Can it be trusted?", with one scene per module (decided 11 Nov 2026). The earlier desk-and-book homepage is retired and kept only on the `enhancements` branch.
-- Existing name line: "Mark Martin / E-portfolio", with a small red dot.
+- Existing name line: "Mark Martin / E-portfolio".
 - The three-link site structure (About, Modules, Learning Loop) and the homepage chapters ("A record of learning.", "Practice meets inquiry.", "Evidence, not decoration.", "Across the programme.") are established voice.
 - The site must not become a generic AI start-up page, a design-agency page, a personal-brand site or a commercial landing page.
 
