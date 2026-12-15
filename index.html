@@ -29,16 +29,11 @@
 
 <main id="main">
   <section class="q-hero" id="about-preview" aria-labelledby="q-title">
-    <svg class="q-ridges" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="ridge-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3f37"/><stop offset="1" stop-color="#2a2224"/></linearGradient>
-        <linearGradient id="ridge-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#352b2c"/><stop offset="1" stop-color="#18171a"/></linearGradient>
-        <linearGradient id="ridge-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1c20"/><stop offset=".7" stop-color="#0e0e10"/></linearGradient>
-      </defs>
-      <path class="q-ridge q-ridge--far" fill="url(#ridge-far)" d="M0 170 L90 140 L160 152 L240 118 L320 134 L420 96 L470 60 L540 108 L640 128 L720 116 L800 140 L900 132 L980 112 L1060 128 L1150 104 L1240 126 L1330 116 L1440 130 L1440 400 L0 400 Z"/>
-      <path class="q-ridge q-ridge--mid" fill="url(#ridge-mid)" d="M0 230 C120 200 200 214 300 196 S500 220 620 206 S820 170 940 196 S1160 228 1280 200 S1400 206 1440 212 L1440 400 L0 400 Z"/>
-      <path class="q-ridge q-ridge--near" fill="url(#ridge-near)" d="M0 300 C160 262 280 286 420 270 S700 300 860 278 S1120 250 1260 276 S1400 290 1440 284 L1440 400 L0 400 Z"/>
-    </svg>
+    <div class="q-ridges" aria-hidden="true">
+      <span class="q-ridge q-ridge--far"></span>
+      <span class="q-ridge q-ridge--mid"></span>
+      <span class="q-ridge q-ridge--near"></span>
+    </div>
     <div class="q-hero-inner">
       <h1 id="q-title"><span>It ran.</span> <span class="q-ask">Can it be trusted?</span></h1>
       <p class="q-actions">

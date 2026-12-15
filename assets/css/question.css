@@ -70,7 +70,12 @@ img { max-width: 100%; height: auto; display: block; }
     radial-gradient(45% 28% at 76% 60%, rgba(130, 96, 200, .22), transparent 70%),
     linear-gradient(#43464d 0%, #4b4a4f 30%, #5e4c45 52%, #3a2e2c 68%, var(--bg) 92%);
 }
-.q-ridges { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
+/* Ridges: three generated photographic layers (Z-Image Turbo, Apache 2.0), keyed to transparent. Decoration only */
+.q-ridges { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.q-ridge { position: absolute; left: 0; right: 0; bottom: 0; background: no-repeat 50% 0 / max(100%, 60rem) auto; }
+.q-ridge--far { top: 50%; background-image: url("../img/landing/ridge-far.webp"); }
+.q-ridge--mid { top: 61%; background-image: url("../img/landing/ridge-mid.webp"); }
+.q-ridge--near { top: 73%; background-image: url("../img/landing/ridge-near.webp"); }
 .q-hero-inner { position: relative; display: flex; flex-direction: column; align-items: center; max-width: 60rem; }
 .q-hero h1 { margin: 0; font: 500 clamp(3.1rem, 10vw, 7.6rem) / .98 var(--sans); letter-spacing: -.045em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
 .q-hero h1 span { display: block; }
@@ -276,7 +281,7 @@ img { max-width: 100%; height: auto; display: block; }
   .js .q-nav .q-nav-mark { justify-content: center; }
   .q-nav a { padding: .4rem .7rem; font-size: .9rem; }
   .q-hero { padding-top: 6rem; }
-  .q-ridges { height: 32%; }
+  .q-ridge--far { top: 56%; } .q-ridge--mid { top: 64%; } .q-ridge--near { top: 74%; }
   .bar { height: 4.6rem; } .bar-seg { font-size: .72rem; padding: 0 .5rem; } .bar-seg b { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
