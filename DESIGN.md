@@ -83,7 +83,7 @@ Colour means something, on both pages.
 
 Neither colour is decoration, and each sits beside words that say what it means. Do not add a third accent to text, links, buttons or data.
 
-**Atmosphere** is the one exception, and only on the landing page: the dusk hero with its layered ridges, the colour band with its shimmering edge lines, film grain, and a soft glow of a different colour behind each module's scene (amber, violet, teal, blue). These colours carry no meaning, never sit on data, and never sit behind running text. White text over them still meets AA (3:1 for the large band text). Use the custom properties in `:root` of each stylesheet; do not hard-code new colours.
+**Atmosphere** is the one exception, on the landing page and in the opening band of the module pages and the Learning Loop: the dusk hero with its layered ridges, the colour band with its shimmering edge lines, film grain, and a soft glow of a different colour behind each module's scene (amber, violet, teal, blue). These colours carry no meaning, never sit on data, and never sit behind running text. The landscapes (the hero ridges, the dusk lake behind "Two ways in", and one scene per module page in that module's colour, with the dusk lake on the Learning Loop) are generated with Z-Image Turbo (Apache 2.0), kept in `assets/img/landing/` and `assets/img/scenes/` as WebP under 150 KB, decorative only, and always darkened under the words. Artefact pages have no opening picture: they stay light and plain. The link-preview image is `assets/img/og-image.jpg` (1200 by 630). White text over them still meets AA (3:1 for the large band text). Use the custom properties in `:root` of each stylesheet; do not hard-code new colours.
 
 Text meets WCAG AA: 4.5:1 for body text, 3:1 for large text. Grey text on the dark landing page is the place this most often fails, so check it.
 
@@ -115,6 +115,7 @@ Motion is plain CSS and a little JavaScript. No animation library.
 Landing page:
 - the header becomes a floating bar once the page scrolls;
 - the hero drifts back and fades as it scrolls away, and its ridges move at different speeds;
+- on module pages and the Learning Loop, the opening scene settles in, then slowly drifts and enlarges as the page scrolls;
 - the band's colours drift slowly and its edge lines shimmer;
 - each scene's words stay pinned on wide screens;
 - the scene in view comes into focus and the others dim (only when the script runs);

@@ -106,6 +106,42 @@ body.page { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink
 .lede { margin: 1.3rem 0 0; max-width: var(--measure); font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.55; color: var(--ink-body); }
 .opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.8rem 0 0; }
 
+/* Scene openings (module pages and the Learning Loop): a dark band with the module's own generated landscape
+   (Z-Image Turbo, Apache 2.0) behind the number and title, in the same colour as its scene on the landing page.
+   Decoration only: the picture is darkened under the words, and the reading below stays light. */
+.opening--scene {
+  position: relative; isolation: isolate; overflow: hidden; width: auto; margin: 0;
+  padding: clamp(3rem, 8vw, 6rem) calc(max(1rem, (100% - var(--page-width)) / 2) + var(--gutter)) clamp(2.6rem, 6vw, 4.2rem);
+  background: var(--night); color: #fff;
+}
+.opening--scene::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--scene) center 62% / cover no-repeat; }
+.opening--scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 14, 16, .9) 0%, rgba(14, 14, 16, .74) 45%, rgba(14, 14, 16, .3) 100%), linear-gradient(rgba(14, 14, 16, 0) 55%, rgba(14, 14, 16, .55)); }
+@media (max-width: 47.99rem) {
+  /* on phones the words run the full width, so the picture is darkened evenly */
+  .opening--scene::after { background: rgba(14, 14, 16, .84); }
+}
+.opening--m1 { --scene: url("../img/scenes/module-1.webp"); }
+.opening--m2 { --scene: url("../img/scenes/module-2.webp"); }
+.opening--m3 { --scene: url("../img/scenes/module-3.webp"); }
+.opening--m4 { --scene: url("../img/scenes/module-4.webp"); }
+.opening--loop { --scene: url("../img/scenes/dusk-lake.webp"); }
+.opening--scene .crumbs, .opening--scene .breadcrumbs a { color: #c9ccd4; }
+.opening--scene .breadcrumbs [aria-current="page"] { color: #fff; }
+.page .opening--scene .breadcrumbs a:hover { color: #fff; }
+.opening--scene .page-label { border-color: rgba(255, 255, 255, .35); color: #d4d7de; }
+.page .opening--scene .display { color: #fff; }
+.opening--scene .opening-no { color: rgba(255, 255, 255, .62); }
+.opening--scene .opening-question { color: #dfe1e6; }
+.page .opening--scene .opening-question a { text-decoration-color: rgba(255, 255, 255, .4); }
+.page .opening--scene .opening-question a:hover { color: #fff; }
+.opening--scene .opening-rule { background: #fff; }
+.opening--scene .lede { color: #e6e8ec; }
+.page .opening--scene .pill-solid { background: #fff; border-color: #fff; color: var(--ink); }
+.page .opening--scene .pill-solid:hover { background: #dfe2e8; border-color: #dfe2e8; color: var(--ink); }
+.page .opening--scene :focus-visible { outline-color: #fff; }
+.page .opening--scene ::selection { background: #fff; color: var(--ink); }
+.opening--scene + .sheet { margin-top: 1rem; }
+
 /* Module openings: the module's number set large and pale beside the title, and its line from the landing page */
 .opening-no { margin: 0 0 .5rem; font: 500 clamp(4.5rem, 15vw, 11rem) / .8 var(--sans); letter-spacing: -.06em; color: #858a94; font-variant-numeric: lining-nums; }
 .opening:has(> .opening-no) .page-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: 0; }
@@ -340,6 +376,11 @@ body.page { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink
   .opening > .display { animation-delay: .1s; }
   .opening > :nth-child(n+4) { animation-delay: .2s; }
   .sheet { animation: rise .7s var(--ease-out) .25s both; }
+  /* the scene settles in, then drifts slowly as the page scrolls */
+  .opening--scene::before { animation: scene-in 2.2s var(--ease-out) both; }
+  @supports (animation-timeline: scroll()) {
+    .opening--scene::before { animation: scene-drift linear both; animation-timeline: scroll(); animation-range: 0 70vh; }
+  }
   .paged .chapter.is-current[data-turn] { animation: rise .4s var(--ease-out) both; }
   @supports (animation-timeline: view()) {
     @media screen {
@@ -351,6 +392,8 @@ body.page { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes ease-up { from { opacity: .35; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes scene-in { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes scene-drift { from { transform: scale(1.04); } to { transform: scale(1.12) translateY(5%); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* Page-to-page cross-fade */
@@ -386,5 +429,8 @@ body.page { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink
   .paged .chapters > .chapter:not(.is-current) { display: block; }
   .pager, .pager-progress, .to-top, .rail { display: none !important; }
   .opening-no { color: inherit; }
+  .opening--scene { background: none; color: inherit; }
+  .opening--scene::before, .opening--scene::after { display: none; }
+  .page .opening--scene .display { color: inherit; }
   .page > footer { background: none; color: inherit; }
 }
