@@ -125,6 +125,10 @@ body.page { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink
 .opening--m3 { --scene: url("../img/scenes/module-3.webp"); }
 .opening--m4 { --scene: url("../img/scenes/module-4.webp"); }
 .opening--loop { --scene: url("../img/scenes/learning-loop.webp"); }
+@media (min-width: 48rem) {
+  /* the sunset sits mid-picture; widen the box so it lands right of the title, where the overlay is lighter */
+  .opening--loop::before { right: -40%; background-position: left 45%; }
+}
 .opening--scene .crumbs, .opening--scene .breadcrumbs a { color: #c9ccd4; }
 .opening--scene .breadcrumbs [aria-current="page"] { color: #fff; }
 .page .opening--scene .breadcrumbs a:hover { color: #fff; }
