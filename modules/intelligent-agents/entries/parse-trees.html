@@ -107,12 +107,14 @@
           <figure class="figure block">
             <img src="../../../assets/img/module-4/parse-tree-1.webp" width="770" height="519" alt="Constituency-based parse tree for the sentence: The government raised interest rates. The sentence divides into a noun phrase, The government, and a verb phrase, raised interest rates." loading="lazy" decoding="async">
             <figcaption><span class="figure-label">Figure 1.</span> Constituency-based parse tree for “The government raised interest rates.”</figcaption>
-            <details class="figure-text">
-              <summary>Text description of Figure 1</summary>
-              <pre class="code-block"><code>[S [NP [Det The] [N government]]
-   [VP [V raised]
-       [NP [N interest] [N rates]]]]</code></pre>
-            </details>
+            <div class="figure-text">
+              <p><span class="figure-label">Bracket notation</span></p>
+              <pre class="code-block"><code>(S
+  (NP (Det The) (N government))
+  (VP
+    (V raised)
+    (NP (N interest) (N rates))))</code></pre>
+            </div>
           </figure>
           <div class="thread block">
             <p>NP = The government. VP = raised interest rates. PP = none. Interest and rates both nouns.</p>
@@ -127,13 +129,15 @@
           <figure class="figure block">
             <img src="../../../assets/img/module-4/parse-tree-2.webp" width="886" height="577" alt="Constituency-based parse tree for the sentence: The internet gives everyone a voice. The sentence divides into a noun phrase and a verb phrase; the verb phrase holds the verb gives and two noun phrases, everyone and a voice." loading="lazy" decoding="async">
             <figcaption><span class="figure-label">Figure 2.</span> Constituency-based parse tree for “The internet gives everyone a voice.”</figcaption>
-            <details class="figure-text">
-              <summary>Text description of Figure 2</summary>
-              <pre class="code-block"><code>[S [NP [Det The] [N internet]]
-   [VP [V gives]
-       [NP [Pro everyone]]
-       [NP [Det a] [N voice]]]]</code></pre>
-            </details>
+            <div class="figure-text">
+              <p><span class="figure-label">Bracket notation</span></p>
+              <pre class="code-block"><code>(S
+  (NP (Det The) (N internet))
+  (VP
+    (V gives)
+    (NP (Pro everyone))
+    (NP (Det a) (N voice))))</code></pre>
+            </div>
           </figure>
           <div class="thread block">
             <p>Everyone is pronoun so NP.</p>
@@ -152,26 +156,33 @@
           <figure class="figure block">
             <img src="../../../assets/img/module-4/parse-tree-3a.webp" width="600" height="836" alt="Parse tree 3a for: The man saw the dog with the telescope, labelled: The man used the telescope to see the dog. The verb phrase holds three parts: saw, the dog, and with the telescope." loading="lazy" decoding="async">
             <figcaption><span class="figure-label">Figure 3.</span> Tree 3a: “The man used the telescope to see the dog.”</figcaption>
-            <details class="figure-text">
-              <summary>Text description of Figure 3</summary>
-              <pre class="code-block"><code>[S [NP [Det The] [N man]]
-   [VP [V saw]
-       [NP [Det the] [N dog]]
-       [PP [P with]
-           [NP [Det the] [N telescope]]]]]</code></pre>
-            </details>
+            <div class="figure-text">
+              <p><span class="figure-label">Bracket notation</span></p>
+              <pre class="code-block"><code>(S
+  (NP (Det the) (N man))
+  (VP
+    (V saw)
+    (NP (Det the) (N dog))
+    (PP
+      (P with)
+      (NP (Det the) (N telescope)))))</code></pre>
+            </div>
           </figure>
           <figure class="figure block">
             <img src="../../../assets/img/module-4/parse-tree-3b.webp" width="705" height="826" alt="Parse tree 3b for: The man saw the dog with the telescope, labelled: The dog has the telescope. The verb phrase holds two parts: saw, and one noun phrase that contains both the dog and with the telescope." loading="lazy" decoding="async">
             <figcaption><span class="figure-label">Figure 4.</span> Tree 3b: “The dog has the telescope.”</figcaption>
-            <details class="figure-text">
-              <summary>Text description of Figure 4</summary>
-              <pre class="code-block"><code>[S [NP [Det The] [N man]]
-   [VP [V saw]
-       [NP [NP [Det the] [N dog]]
-           [PP [P with]
-               [NP [Det the] [N telescope]]]]]]</code></pre>
-            </details>
+            <div class="figure-text">
+              <p><span class="figure-label">Bracket notation</span></p>
+              <pre class="code-block"><code>(S
+  (NP (Det the) (N man))
+  (VP
+    (V saw)
+    (NP
+      (NP (Det the) (N dog))
+      (PP
+        (P with)
+        (NP (Det the) (N telescope))))))</code></pre>
+            </div>
           </figure>
         </div>
       </section>
@@ -195,7 +206,7 @@
             </blockquote>
             <figcaption><cite>Reply from the module tutor, 9 December 2026 (excerpt)</cite></figcaption>
           </figure>
-          <p>The bracket version of each tree is in the text description under its figure.</p>
+          <p>It was a great suggestion, so I added a bracket version beside each drawing (Figures 1 to 4).</p>
         </div>
       </section>
 
